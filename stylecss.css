@@ -1,0 +1,450 @@
+/* ==========================================================================
+   1. IMPORT FONT & BASE STYLES (Gaya Dasar Halaman Web)
+   ========================================================================== */
+/* Mengambil font khusus 'Plus Jakarta Sans' dan 'Playfair Display' langsung dari server Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif; /* Mengatur font utama di seluruh halaman */
+    background: linear-gradient(135deg, #eef5fc 0%, #f7f9fa 100%); /* Membuat warna latar belakang gradasi miring dari biru soft ke abu-abu terang */
+    color: #2c3e50; /* Warna teks utama (biru-abu gelap agar kontrasnya pas dan elegan) */
+    
+    /* 📌 TRIK PENTING: Tiga baris di bawah ini berfungsi otomatis membuat posisi form tepat berada di tengah-tengah layar */
+    display: flex;
+    justify-content: center; /* Mengetengahkan secara horizontal (kanan-kiri) */
+    align-items: center;     /* Mengetengahkan secara vertikal (atas-bawah) */
+    min-height: 100vh;       /* Memaksa tinggi halaman mengikuti tinggi minimal layar browser penuh */
+    margin: 0;
+    padding: 20px;
+}
+
+/* Kotak putih besar wadah dari formulir */
+.form-container {
+    background-color: #042b3b; /* Warna dasar kotak */
+    padding: 35px; /* Jarak antara isi form dengan tepi dalam kotak */
+    border-radius: 16px; /* Membuat sudut kotak menjadi membulat/tidak lancip */
+    box-shadow: 0 10px 35px rgba(0, 74, 153, 0.15); /* Memberikan efek bayangan tipis warna biru di bawah kotak */
+    border-top: 5px solid #004a99; /* Garis aksen atas biru utama UB */
+    max-width: 550px; /* Batas lebar maksimal kotak agar tidak melar terlalu lebar di layar PC */
+    width: 100%; /* Membuat kotak menjadi responsif (menyesuaikan lebar layar HP) */
+}
+
+#judul {
+    text-align: center; /* Membuat teks judul berada di tengah */
+    font-family: 'Playfair Display', serif; /* Memakai font jenis Serif (berkaki) agar terlihat elegan/formal */
+    font-weight: 700; /* Membuat cetak tebal */
+    font-size: 28px;
+    color: #e6eaee; 
+    margin: 0 0 5px 0;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800; /* Font Extra Bold agar warna gradasi biru-emasnya terlihat tebal & jelas */
+    text-transform: uppercase; /* Memaksa semua huruf menjadi HURUF KAPITAL */
+    letter-spacing: 1.5px; /* Memberikan jarak renggang antar tiap huruf */
+    margin: 0 0 30px 0;
+
+    /* ========== 🌟 GRADASI WARNA RESMI UB (BIRU KE EMAS) ========== */
+    background: linear-gradient(to right, #004a99, #d4af37); /* Memberikan latar belakang gradasi dari Biru UB ke Emas UB */
+    -webkit-background-clip: text; /* Memotong background agar masuk dan mengikuti bentuk karakter teks */
+    -webkit-text-fill-color: transparent; /* Membuat warna teks asli menjadi transparan supaya warna gradasi di belakangnya kelihatan */
+    display: block; /* Memastikan elemen memiliki ruang yang cukup untuk merentangkan warna gradasi */
+}
+
+/* ==========================================================================
+   2. FORM ELEMENTS & INPUTS (Gaya Kolom Isian Form)
+   ========================================================================== */
+/* Mengatur jarak antar blok input agar tidak saling menempel */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Gaya teks label petunjuk di atas kotak input (ex: "Nama Lengkap", "NIM") */
+label {
+    display: block; /* Memaksa label membuat baris baru sendiri (input akan turun ke bawahnya) */
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #dee4ea;
+}
+
+/* Mengatur gaya semua jenis kolom input ketikan, select dropdown, dan textarea alamat */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%; /* Lebar kotak diwajibkan penuh memenuhi kontainer */
+    padding: 12px; /* Jarak teks ketikan dengan dinding dalam kotak input */
+    border: 1px solid #dcdde1; /* Garis tepi kotak tipis abu-abu */
+    border-radius: 8px; /* Sudut kotak input agak membulat */
+    box-sizing: border-box; /* Memastikan padding tidak menambah lebar ukuran asli kotak input */
+    font-size: 14px;
+    background-color: #fafafa; /* Warna dasar kotak input abu-abu sangat muda */
+    font-family: inherit; /* Mengikuti font utama body yaitu Plus Jakarta Sans */
+    transition: all 0.25s ease; /* Membuat efek animasi halus selama 0.25 detik saat warna kotak berubah */
+}
+
+/* 🌟 MENGOBAH TEKS CHOOSE FILE & "NO FILE CHOSEN" MENJADI PUTIH */
+input[type="file"] {
+    color: #ffffff !important; /* Memaksa teks "No file chosen" atau nama file yang dipilih menjadi putih */
+}
+
+/* 📌 STATE :focus (Ketika elemen diklik/sedang mengetik di dalamnya) */
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #aee1f5 !important; /* Mengubah warna garis tepi menjadi biru muda pastel */
+    background-color: #ffffff !important; /* Mengubah warna latar input menjadi putih bersih */
+    box-shadow: 0 2px 8px rgba(174, 225, 245, 0.4) !important; /* Memberikan efek cahaya bayangan lembut di sekeliling input */
+    outline: none; /* Menghilangkan garis biru bawaan asli browser */
+}
+
+/* Memposisikan pilihan Jenis Kelamin (Pria & Wanita) agar sejajar ke samping */
+.radio-group {
+    display: flex; /* Mengaktifkan mode flexbox agar konten berjejer ke samping */
+    gap: 25px; /* Jarak spasi antar pilihan radio button */
+    padding: 5px 0;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center; /* Membuat bulatan radio dan teks sejajar lurus secara horizontal */
+    gap: 8px; /* Jarak antara bulatan klik dengan teksnya */
+    font-weight: 500;
+    color: #dee4ea;
+    cursor: pointer; /* Mengubah kursor mouse menjadi bentuk jari tangan penunjuk saat disorot */
+}
+
+/* ==========================================================================
+   3. UPLOAD & PREVIEW FOTO (Gaya Area Unggah Pasfoto)
+   ========================================================================== */
+.upload-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Membuat posisi input file di kiri dan kotak foto di kanan */
+    gap: 20px;
+}
+
+.file-input-container {
+    flex: 1; /* Mengizinkan kolom input file mengambil ruang sisa yang tersedia */
+}
+
+/* 🌟 MENGUBAH BINGKAI PREVIEW MENJADI BIRU SERUPA BACKGROUND NYA */
+#box, #boxResult {
+    width: 90px;
+    height: 120px; /* Rasio 3:4 standar pasfoto */
+    border: 2px solid #aee1f5; /* Bingkai putus-putus diselaraskan ke warna biru pastel */
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Membuat icon berada tepat di tengah-tengah kotak bingkai */
+    background: linear-gradient(135deg, #2c3e50 0%, #042b3b 100%); /* Latar belakang kotak foto senada dengan paduan warna biru gelap/gradasi */
+    overflow: hidden; /* SANGAT PENTING: Jika gambar terlalu besar, potong otomatis bagian yang keluar dari bingkai */
+    flex-shrink: 0; /* Mencegah kotak foto menciut/gepeng saat layar mengecil */
+}
+
+/* 🌟 BOX UNTUK TAMPILAN HASIL CARD */
+#boxResult {
+    border: 2px solid #004a99; /* Untuk kotak hasil cetak, memakai border solid Biru Resmi UB */
+    background: #eef5fc; /* Menggunakan warna biru soft agar gambar hasil terlihat kontras */
+}
+
+/* Mengatur gambar pasfoto di dalam bingkai preview */
+#imgPreview, #imgResult {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Menjamin pasfoto yang diupload tidak penyet/melar, melainkan dipotong proporsional */
+}
+
+/* 🌟 MENGUBAH ICON KAMERA BAWAAN MENJADI PUTIH */
+.placeholder-icon {
+    font-size: 24px; 
+    color: #ffffff; /* Mengubah warna ikon kamera default menjadi putih bersih */
+    opacity: 0.8;
+}
+
+/* 📌 UTK JQUERY VALIDATION: Gaya teks pesan error warna merah lembut */
+label.error {
+    color: #e74c3c; /* Mengubah warna tulisan error menjadi merah tegas */
+    font-size: 11px;
+    margin-top: 6px;
+    display: block; /* Memaksa pesan error muncul di baris baru tepat di bawah kolom yang salah */
+}
+
+/* 📌 UTK JQUERY VALIDATION: Mengubah tampilan kotak input yang salah/error */
+input.error, select.error, textarea.error {
+    border-color: rgb(60, 117, 164); /* Mengubah warna border input menjadi merah muda */
+    background-color: #fff6f6; /* Mengubah latar belakang input menjadi merah semu pudar */
+}
+
+/* ==========================================================================
+   4. BUTTONS STYLES (Gaya Tombol Aksi)
+   ========================================================================== */
+.action-buttons, .card-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Gaya dasar global untuk semua tombol di halaman */
+#btn, #btnReset, #btnCetak, #btnEdit {
+    border: none; /* Menghilangkan border garis bawaan tombol browser */
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700; /* Cetak tebal pada tulisan tombol */
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease; /* Animasi halus saat tombol disorot kursor */
+}
+
+/* Gaya khusus Tombol Daftar */
+#btn {
+    background-color: #004a99; /* Warna dasar tombol menggunakan Biru Resmi UB */
+    color: #ffffff; /* Warna tulisan putih bersih */
+    flex: 2; /* Ukuran tombol daftar dibuat 2x lebih lebar dibanding tombol reset */
+}
+
+#btn:hover {
+    background-color: #00356e; /* Warna berubah sedikit gelap saat disorot mouse */
+    box-shadow: 0 4px 12px rgba(0, 74, 153, 0.3); /* Efek bayangan menyala tipis di bawah tombol */
+}
+
+/* Gaya khusus Tombol Reset/Clear Form */
+#btnReset {
+    background-color: #eeeeee;
+    color: #777777;
+    flex: 1;
+}
+
+#btnReset:hover {
+    background-color: #dddddd;
+}
+
+/* Gaya khusus Tombol Cetak PDF */
+#btnCetak {
+    background-color: #d4af37; /* Menggunakan warna dasar Emas UB */
+    color: #ffffff;
+    flex: 1.5;
+}
+
+#btnCetak:hover {
+    background-color: #bfa030;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* Gaya khusus Tombol Kembali Edit */
+#btnEdit {
+    background-color: #f5f5f5;
+    color: #666666;
+    flex: 1;
+}
+
+#btnEdit:hover {
+    background-color: #e8e8e8;
+}
+
+/* Gaya Teks Petunjuk kecil di bawah tombol Daftar (efek hover jQuery) */
+#info {
+    font-size: 12px;
+    color: #aee1f5; /* Mengubah warna teks info di bawah tombol menjadi biru muda terang */
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic; /* Membuat teks miring */
+}
+
+/* ==========================================================================
+   5. RESULT CARD SCREEN DISPLAY (Gaya Tampilan Kartu Hasil di Layar)
+   ========================================================================== */
+/* 🌟 MENGUBAH TEMA RESULT CARD MENJADI BIRU MAHASISWA UB */
+.result-card {
+    border: 2px solid #004a99; /* Garis bingkai tegas berwarna biru resmi UB */
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 25px;
+    box-shadow: 0 8px 24px rgba(0, 74, 153, 0.12);
+    transition: all 0.3s ease;
+}
+
+.card-header h3 {
+    margin: 0;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #004a99; /* Mengubah teks judul kartu menjadi biru utama UB */
+    font-size: 22px;
+}
+
+.card-sub-header {
+    text-align: center;
+    margin: 5px 0 20px 0;
+    font-size: 12px;
+    color: #d4af37; /* Mengubah teks sub kartu menjadi warna Emas UB */
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.card-body {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start; /* Memastikan foto di kanan sejajar rata atas dengan teks data di kiri */
+}
+
+/* Mengatur susunan data baris agar rapi berjejer kebawah */
+.card-info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* 📌 TRIK MERAPIKAN TITIK DUA (:): Memisahkan baris menjadi 3 bagian kolom kecil (label, titik dua, isi nilai) */
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.info-label {
+    width: 120px; /* Dikunci lebarnya 120px agar teks di kirinya tidak menggeser posisi titik dua */
+    font-weight: bold;
+    color: #004a99; /* Label ringkasan data diubah menjadi biru resmi UB */
+    flex-shrink: 0; /* Mencegah kolom label terlipat/menyusut */
+}
+
+.info-colon {
+    width: 15px; /* Lebar area khusus titik dua */
+    font-weight: bold;
+    color: #d4af37; /* Titik dua diselaraskan menjadi warna Emas UB */
+    flex-shrink: 0;
+}
+
+.info-value {
+    color: #2c3e50;
+    word-break: break-word; /* Jika user mengetik alamat terlalu panjang tanpa spasi, paksa potong teks turun ke bawah agar tidak merusak layout */
+}
+
+/* ==========================================================================
+   6. PERBAIKAN FINAL MEDIA PRINT (Khusus Saat Dicetak / Disimpan Jadi PDF)
+   ========================================================================== */
+@media print {
+    @page {
+        size: A4 portrait; /* Memaksa ukuran lembaran cetak otomatis diset ke kertas A4 posisi tegak */
+        margin: 20mm 15mm; /* Mengatur margin batas aman kertas fisik agar cetakan tidak terlalu mepet tepi */
+    }
+
+    /* Membersihkan warna latar belakang asli halaman browser agar hemat tinta printer */
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Sembunyikan TOTAL seluruh elemen yang ada di dalam body web */
+    body * {
+        visibility: hidden;
+    }
+    
+    /* KECUALI bagian kontainer ini, paksa atur statusnya menjadi TERLIHAT di cetakan kertas */
+    .form-container, 
+    #cardRingkasan, 
+    #printableArea, 
+    #printableArea * {
+        visibility: visible;
+    }
+    
+    /* Memaksa kontainer mengambil ukuran penuh kertas cetak tanpa bayangan/shadow */
+    .form-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    /* Mencegah data terpotong saat diprint */
+    .result-card {
+        width: 100% !important;
+        height: auto !important; /* Tinggi mengikuti jumlah teks secara alami agar tidak terpotong batas halaman */
+        max-height: none !important;
+        border: 3px solid #004a99 !important; /* Mengubah bingkai cetak menjadi warna biru resmi UB */
+        border-radius: 12px !important;
+        padding: 35px !important;
+        box-sizing: border-box !important;
+        background-color: #ffffff !important;
+        display: block !important;
+        
+        /* Memaksa browser menyertakan warna latar belakang & border asli ke cetakan dokumen resmi */
+        -webkit-print-color-adjust: exact !important; 
+        print-color-adjust: exact !important;
+    }
+
+    .card-header h3 {
+        font-size: 26px !important; /* Memperbesar sedikit ukuran judul di lembar cetak */
+        color: #004a99 !important;
+        margin-top: 0 !important;
+    }
+
+    .card-body {
+        display: flex !important;
+        gap: 30px !important;
+        align-items: flex-start !important;
+        margin-top: 20px !important;
+    }
+
+    /* Mengubah pasfoto hasil cetak resmi menjadi ukuran ideal 3x4 cm pada kertas HVS */
+    #boxResult {
+        width: 120px !important;
+        height: 160px !important;
+        border: 1px solid #004a99 !important; /* Bingkai cetak foto diset menjadi warna biru resmi */
+        border-radius: 6px !important;
+        flex-shrink: 0 !important;
+        display: block !important;
+    }
+
+    .card-info-details {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .info-row {
+        display: flex !important;
+        align-items: flex-start !important;
+        font-size: 16px !important; /* Ukuran teks ideal yang nyaman dan jelas dibaca manusia di lembar kertas fisik */
+        line-height: 1.5 !important;
+    }
+
+    /* Sengaja dilebarkan sedikit ke 140px khusus cetak agar teks panjang seperti "Jenis Kelamin" punya ruang aman dan tidak menabrak lambang titik dua (:) */
+    .info-label {
+        width: 140px !important; 
+        font-weight: bold !important;
+        color: #004a99 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .info-colon {
+        width: 20px !important;
+        font-weight: bold !important;
+        color: #d4af37 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .info-value {
+        color: #2c3e50 !important;
+        word-break: break-word !important;
+    }
+
+    /* 📌 BAGIAN SANGAT KRUSIAL: Sembunyikan tombol "Cetak" dan "Edit Data" dari kertas/PDF agar dokumen ringkasan terlihat bersih & profesional */
+    .card-buttons {
+        display: none !important;
+    }
+}
